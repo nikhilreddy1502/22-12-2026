@@ -1,0 +1,14 @@
+class Solution:
+    def combine(self, n: int, k: int) -> list[list[int]]:
+        l=[]
+        r=[]
+        def fun(s):
+            if len(l)==k:
+                r.append(l[:])
+                return
+            for i in range(s,n+1):
+                l.append(i)
+                fun(i+1)
+                l.pop()
+        fun(1)
+        return r
